@@ -2,7 +2,7 @@ export const maxDuration = 60;
 
 const TELEGRAM_API = "https://api.telegram.org/bot";
 
-type Slot = "1" | "2" | "3" | "4" | "5";
+type Slot = "1" | "2" | "3" | "4" | "5" | "6";
 
 type ApifyWebhookBody = {
   resource?: { defaultDatasetId?: string };
@@ -19,7 +19,8 @@ function tokenFor(slot: Slot): string | undefined {
   if (slot === "2") return process.env.APIFY_TOKEN_2;
   if (slot === "3") return process.env.APIFY_TOKEN_3;
   if (slot === "4") return process.env.APIFY_TOKEN_4;
-  return process.env.APIFY_TOKEN_5;
+  if (slot === "5") return process.env.APIFY_TOKEN_5;
+  return process.env.APIFY_TOKEN_6;
 }
 
 function toUnixSeconds(value: unknown): number | null {

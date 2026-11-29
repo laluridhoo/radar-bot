@@ -2,7 +2,7 @@ import { redis } from "@/lib/redis";
 
 export const maxDuration = 60;
 
-type Slot = "1" | "2" | "3" | "4" | "5";
+type Slot = "1" | "2" | "3" | "4" | "5" | "6";
 
 const ACTOR_ID = "clockworks~tiktok-hashtag-scraper";
 
@@ -11,7 +11,8 @@ function tokenFor(slot: Slot): string | undefined {
   if (slot === "2") return process.env.APIFY_TOKEN_2;
   if (slot === "3") return process.env.APIFY_TOKEN_3;
   if (slot === "4") return process.env.APIFY_TOKEN_4;
-  return process.env.APIFY_TOKEN_5;
+  if (slot === "5") return process.env.APIFY_TOKEN_5;
+  return process.env.APIFY_TOKEN_6;
 }
 
 export async function GET(request: Request): Promise<Response> {
@@ -22,7 +23,7 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   const rawSlot = searchParams.get("slot");
-  if (rawSlot !== "1" && rawSlot !== "2" && rawSlot !== "3" && rawSlot !== "4" && rawSlot !== "5") {
+  if (rawSlot !== "1" && rawSlot !== "2" && rawSlot !== "3" && rawSlot !== "4" && rawSlot !== "5" && rawSlot !== "6") {
     return Response.json({ status: "error", reason: "invalid slot" }, { status: 400 });
   }
   const slot: Slot = rawSlot;
