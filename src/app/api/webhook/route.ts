@@ -30,6 +30,14 @@ function toUnixSeconds(value: unknown): number | null {
   return Math.floor(number > 1e12 ? number / 1000 : number);
 }
 
+function formatUmur(totalMenit: number): string {
+  if (totalMenit < 60) return `${totalMenit} menit`;
+
+  const jam = Math.floor(totalMenit / 60);
+  const sisaMenit = totalMenit % 60;
+  return sisaMenit === 0 ? `${jam} jam` : `${jam} jam ${sisaMenit} menit`;
+}
+
 async function sendMessage(chatId: string, text: string): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) throw new Error("TELEGRAM_BOT_TOKEN belum diisi");
@@ -113,7 +121,7 @@ export async function POST(request: Request): Promise<Response> {
     const createTime = toUnixSeconds(item.createTime) ?? now;
     const ageMinutes = Math.max(0, Math.floor((now - createTime) / 60));
     const views = Number(item.playCount) || 0;
-    return [`*[SLOT ${slot}]* 🚀 Early viral TikTok`, `⏳ Umur: ${ageMinutes} menit`, `👁️ Views: ${views.toLocaleString("id-ID")}`, `🔗 \`${item.webVideoUrl ?? ""}\``].join("\n");
+    return [`*[SLOT ${slot}]* 🚀 Early viral TikTok`, `⏳ Umur: ${formatUmur(ageMinutes)}`, `👁️ Views: ${views.toLocaleString("id-ID")}`, `🔗 ${item.webVideoUrl ?? ""}`].join("\n");
   });
 
   for (const message of messages) {
