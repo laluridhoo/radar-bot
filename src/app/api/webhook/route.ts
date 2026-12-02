@@ -2,7 +2,7 @@ export const maxDuration = 60;
 
 const TELEGRAM_API = "https://api.telegram.org/bot";
 
-type Slot = "1" | "2" | "3" | "4" | "5" | "6";
+type Slot = "1" | "2" | "3" | "4" | "5" | "6" | "7";
 
 type ApifyWebhookBody = {
   resource?: { defaultDatasetId?: string };
@@ -20,7 +20,8 @@ function tokenFor(slot: Slot): string | undefined {
   if (slot === "3") return process.env.APIFY_TOKEN_3;
   if (slot === "4") return process.env.APIFY_TOKEN_4;
   if (slot === "5") return process.env.APIFY_TOKEN_5;
-  return process.env.APIFY_TOKEN_6;
+  if (slot === "6") return process.env.APIFY_TOKEN_6;
+  return process.env.APIFY_TOKEN_7;
 }
 
 function toUnixSeconds(value: unknown): number | null {
@@ -57,7 +58,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const rawSlot = searchParams.get("slot");
-  if (rawSlot !== "1" && rawSlot !== "2" && rawSlot !== "3" && rawSlot !== "4" && rawSlot !== "5") {
+  if (rawSlot !== "1" && rawSlot !== "2" && rawSlot !== "3" && rawSlot !== "4" && rawSlot !== "5" && rawSlot !== "6" && rawSlot !== "7") {
     return Response.json({ status: "error", reason: "invalid slot" }, { status: 400 });
   }
   const slot: Slot = rawSlot;
